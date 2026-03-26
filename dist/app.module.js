@@ -15,6 +15,8 @@ const task_module_1 = require("./modules/task/task.module");
 const typeorm_module_1 = require("@nestjs/typeorm/dist/typeorm.module");
 const user_entity_1 = require("./users/user.entity");
 const task_entity_1 = require("./task/task.entity");
+const receipts_entity_1 = require("./database/entities/receipts.entity");
+const receipts_module_1 = require("./receipts/receipts.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -22,13 +24,18 @@ exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
             typeorm_module_1.TypeOrmModule.forRoot({
-                type: 'sqlite',
-                database: 'todo.sqlite',
-                entities: [user_entity_1.User, task_entity_1.Task],
+                type: 'postgres',
+                host: process.env.DB_HOST ?? 'localhost',
+                port: parseInt(process.env.DB_PORT ?? '5432', 10),
+                username: process.env.DB_USER ?? 'postgres',
+                password: process.env.DB_PASSWORD ?? 'postgres',
+                database: process.env.DB_NAME ?? 'todo_db',
+                entities: [user_entity_1.User, task_entity_1.Task, receipts_entity_1.Receipt],
                 synchronize: true,
             }),
             user_module_1.UserModule,
             task_module_1.TaskModule,
+            receipts_module_1.ReceiptsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
