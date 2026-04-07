@@ -5,7 +5,6 @@ import { ReceiptsService } from 'src/receipts/receipts.service';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
 import { UpdateReceiptDto } from './dto/update-receipt.dto';
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 @UseGuards(ApiKeyGuard)
 @Controller('receipts')
 export class ReceiptsController {

@@ -17,6 +17,8 @@ const user_entity_1 = require("./users/user.entity");
 const task_entity_1 = require("./task/task.entity");
 const receipts_entity_1 = require("./database/entities/receipts.entity");
 const receipts_module_1 = require("./receipts/receipts.module");
+const notifications_module_1 = require("./notifications/notifications.module");
+const orders_module_1 = require("./orders/orders.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -36,6 +38,8 @@ exports.AppModule = AppModule = __decorate([
             user_module_1.UserModule,
             task_module_1.TaskModule,
             receipts_module_1.ReceiptsModule,
+            notifications_module_1.NotificationsModule,
+            orders_module_1.OrdersModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

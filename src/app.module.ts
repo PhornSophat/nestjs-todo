@@ -8,6 +8,8 @@ import { User } from './users/user.entity';
 import { Task } from './task/task.entity';
 import { Receipt } from './database/entities/receipts.entity';
 import { ReceiptsModule } from './receipts/receipts.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { ReceiptsModule } from './receipts/receipts.module';
     UserModule,
     TaskModule,
     ReceiptsModule,
+    NotificationsModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
